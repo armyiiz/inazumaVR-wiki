@@ -1,3 +1,4 @@
+import { useAtomValue } from "jotai";
 import { Filter, RotateCcw, Search } from "lucide-react";
 import { type UIEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ElementChip, PositionChip, StatChip } from "@/components/team-builder/Chips";
@@ -8,14 +9,17 @@ import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } f
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { createSortedUniqueOptions } from "@/lib/data-helpers";
+import { TRANSLATIONS } from "@/lib/i18n";
 import { type PlayerRecord, playersDataset } from "@/lib/players-data";
 import { DEFAULT_FILTERS, getPositionSortValue } from "@/lib/team-builder-ui";
 import { cn } from "@/lib/utils";
+import { languageAtom } from "@/store/language";
 import type { FiltersState, TeamBuilderSlot } from "@/types/team-builder";
 
 const elementOptions = createSortedUniqueOptions(playersDataset.map((player) => player.element));
 const positionOptions = createSortedUniqueOptions(playersDataset.map((player) => player.position));
 const roleOptions = createSortedUniqueOptions(playersDataset.map((player) => player.role));
+const genderOptions = createSortedUniqueOptions(playersDataset.map((player) => player.gender));
 const INITIAL_VISIBLE_COUNT = 10;
 const LOAD_MORE_BATCH_SIZE = 10;
 
@@ -43,8 +47,10 @@ export function PlayerAssignmentModal({
 	onSelectPlayer,
 	onOpenChange,
 }: PlayerAssignmentModalProps) {
+	const language = useAtomValue(languageAtom);
+	const t = TRANSLATIONS[language];
 	const [filters, setFilters] = useState<FiltersState>({ ...DEFAULT_FILTERS });
-	const hasActiveFilters = Boolean(filters.search.trim()) || filters.element !== "all" || filters.position !== "all" || filters.role !== "all";
+	const hasActiveFilters = Boolean(filters.search.trim()) || filters.element !== "all" || filters.position !== "all" || filters.role !== "all" || filters.gender !== "all";
 	const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 	const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 	const matchesFilters = useCallback(
@@ -54,12 +60,13 @@ export function PlayerAssignmentModal({
 			if (filters.position !== "all" && player.position !== filters.position) return false;
 			if (filters.element !== "all" && player.element !== filters.element) return false;
 			if (filters.role !== "all" && player.role !== filters.role) return false;
+			if (filters.gender !== "all" && player.gender !== filters.gender) return false;
 			if (query && !player.name.toLowerCase().includes(query) && !player.nickname.toLowerCase().includes(query)) {
 				return false;
 			}
 			return true;
 		},
-		[activeSlot, filters.element, filters.position, filters.role, filters.search],
+		[activeSlot, filters.element, filters.position, filters.role, filters.gender, filters.search],
 	);
 	const filteredPlayers = useMemo(() => {
 		return playersDataset
@@ -125,7 +132,7 @@ export function PlayerAssignmentModal({
 				<Input
 					value={filters.search}
 					onChange={(event) => setFilters((prev) => ({ ...prev, search: event.target.value }))}
-					placeholder="Search by name or nickname"
+					placeholder={t.filter.searchPlaceholder}
 					className={cn(
 						"pl-9 text-sm",
 						filters.search ? "border-primary bg-primary/5 text-foreground shadow-[0_0_0_1px_theme(colors.primary.DEFAULT)]" : "border-muted-foreground/30",
@@ -134,13 +141,13 @@ export function PlayerAssignmentModal({
 					autoFocus={!isMobile}
 				/>
 			</div>
-			<div className="grid grid-cols-1 gap-2 sm:grid-cols-4">
+			<div className="grid grid-cols-1 gap-2 sm:grid-cols-5">
 				<Select value={filters.element} onValueChange={(value) => setFilters((prev) => ({ ...prev, element: value }))}>
 					<SelectTrigger className={cn("w-full", filters.element !== "all" && "border-primary bg-primary/5 text-foreground shadow-sm")}>
-						<SelectValue placeholder="Element" />
+						<SelectValue placeholder={t.filter.element} />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="all">All elements</SelectItem>
+						<SelectItem value="all">{t.filter.allElements}</SelectItem>
 						{elementOptions.map((option) => (
 							<SelectItem key={option} value={option}>
 								{option}
@@ -150,10 +157,10 @@ export function PlayerAssignmentModal({
 				</Select>
 				<Select value={filters.position} onValueChange={(value) => setFilters((prev) => ({ ...prev, position: value }))}>
 					<SelectTrigger className={cn("w-full", filters.position !== "all" && "border-primary bg-primary/5 text-foreground shadow-sm")}>
-						<SelectValue placeholder="Position" />
+						<SelectValue placeholder={t.filter.position} />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="all">All positions</SelectItem>
+						<SelectItem value="all">{t.filter.allPositions}</SelectItem>
 						{positionOptions.map((option) => (
 							<SelectItem key={option} value={option}>
 								{option}
@@ -163,11 +170,24 @@ export function PlayerAssignmentModal({
 				</Select>
 				<Select value={filters.role} onValueChange={(value) => setFilters((prev) => ({ ...prev, role: value }))}>
 					<SelectTrigger className={cn("w-full", filters.role !== "all" && "border-primary bg-primary/5 text-foreground shadow-sm")}>
-						<SelectValue placeholder="Role" />
+						<SelectValue placeholder={t.filter.role} />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="all">All roles</SelectItem>
+						<SelectItem value="all">{t.filter.allRoles}</SelectItem>
 						{roleOptions.map((option) => (
+							<SelectItem key={option} value={option}>
+								{option}
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
+				<Select value={filters.gender} onValueChange={(value) => setFilters((prev) => ({ ...prev, gender: value }))}>
+					<SelectTrigger className={cn("w-full", filters.gender !== "all" && "border-primary bg-primary/5 text-foreground shadow-sm")}>
+						<SelectValue placeholder={t.filter.gender} />
+					</SelectTrigger>
+					<SelectContent>
+						<SelectItem value="all">{t.filter.allGenders}</SelectItem>
+						{genderOptions.map((option) => (
 							<SelectItem key={option} value={option}>
 								{option}
 							</SelectItem>
@@ -185,7 +205,7 @@ export function PlayerAssignmentModal({
 					disabled={!hasActiveFilters}
 				>
 					<RotateCcw className="size-4" />
-					Reset
+					{t.filter.reset}
 				</Button>
 			</div>
 		</div>

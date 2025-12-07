@@ -17,6 +17,7 @@ export const DEFAULT_FILTERS: FiltersState = {
 	element: "all",
 	position: "all",
 	role: "all",
+	gender: "all",
 };
 
 export const POSITION_DISPLAY_ORDER: Record<TeamPosition, number> = {

@@ -1,5 +1,5 @@
 import { useAtom } from "jotai";
-import { Github, Languages, Moon, Shirt, Sparkles, Sun, Swords, Trophy, Users, Wind } from "lucide-react";
+import { Github, Globe, Languages, Moon, Shirt, Sparkles, Sun, Swords, Trophy, Users, Wind } from "lucide-react";
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { ChangelogNoticeboard } from "@/components/changelog/ChangelogNoticeboard";
@@ -20,25 +20,27 @@ import {
 	SidebarProvider,
 	SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { TRANSLATIONS } from "@/lib/i18n";
+import { languageAtom } from "@/store/language";
 import { playerNamePreferenceAtom } from "@/store/name-preference";
 import { themePreferenceAtom } from "@/store/theme";
 
 // Helper function to get page title based on current route
-function getPageTitle(pathname: string): string {
+function getPageTitle(pathname: string, t: typeof TRANSLATIONS["en"]): string {
 	if (pathname === "/" || pathname.startsWith("/players")) {
-		return "Players";
+		return t.nav.players;
 	}
 	if (pathname.startsWith("/equipments")) {
-		return "Equipments";
+		return t.nav.equipments;
 	}
 	if (pathname.startsWith("/hissatsu")) {
-		return "Hissatsu";
+		return t.nav.hissatsu;
 	}
 	if (pathname.startsWith("/team-builder")) {
-		return "Team Builder";
+		return t.nav.teamBuilder;
 	}
 	if (pathname.startsWith("/match-drops")) {
-		return "Match Drops";
+		return t.nav.matchDrops;
 	}
 	return "StatFrame - Inazuma Eleven VC";
 }
@@ -47,6 +49,8 @@ export default function AppLayout() {
 	const location = useLocation();
 	const [theme, setTheme] = useAtom(themePreferenceAtom);
 	const [namePreference, setNamePreference] = useAtom(playerNamePreferenceAtom);
+	const [language, setLanguage] = useAtom(languageAtom);
+	const t = TRANSLATIONS[language];
 	const isDarkMode = theme === "dark";
 	const nextThemeLabel = isDarkMode ? "Light" : "Dark";
 	const isRomajiEnabled = namePreference === "romaji";
@@ -65,6 +69,7 @@ export default function AppLayout() {
 	}, [isDarkMode, theme]);
 	const handleThemeToggle = () => setTheme((current) => (current === "dark" ? "light" : "dark"));
 	const handleNamePreferenceToggle = () => setNamePreference((current) => (current === "romaji" ? "dub" : "romaji"));
+	const handleLanguageToggle = () => setLanguage((current) => (current === "en" ? "th" : "en"));
 	const faviconUrl = `${import.meta.env.BASE_URL}favicon/favicon.svg`;
 	const elementsSheetUrl = `${import.meta.env.BASE_URL}assets/elements-table.jpg`;
 	const playersActive = location.pathname === "/" || location.pathname.startsWith("/players");
@@ -98,7 +103,7 @@ export default function AppLayout() {
 									<SidebarMenuButton asChild isActive={playersActive}>
 										<NavLink to="/">
 											<Users />
-											<span>Players</span>
+											<span>{t.nav.players}</span>
 										</NavLink>
 									</SidebarMenuButton>
 								</SidebarMenuItem>
@@ -106,7 +111,7 @@ export default function AppLayout() {
 									<SidebarMenuButton asChild isActive={equipmentsActive}>
 										<NavLink to="/equipments">
 											<Shirt />
-											<span>Equipments</span>
+											<span>{t.nav.equipments}</span>
 										</NavLink>
 									</SidebarMenuButton>
 								</SidebarMenuItem>
@@ -114,7 +119,7 @@ export default function AppLayout() {
 									<SidebarMenuButton asChild isActive={hissatsuActive}>
 										<NavLink to="/hissatsu">
 											<Sparkles />
-											<span>Hissatsu</span>
+											<span>{t.nav.hissatsu}</span>
 										</NavLink>
 									</SidebarMenuButton>
 								</SidebarMenuItem>
@@ -122,7 +127,7 @@ export default function AppLayout() {
 									<SidebarMenuButton asChild isActive={teamBuilderActive}>
 										<NavLink to="/team-builder">
 											<Swords />
-											<span>Team Builder</span>
+											<span>{t.nav.teamBuilder}</span>
 										</NavLink>
 									</SidebarMenuButton>
 								</SidebarMenuItem>
@@ -130,7 +135,7 @@ export default function AppLayout() {
 									<SidebarMenuButton asChild isActive={matchDropsActive}>
 										<NavLink to="/match-drops">
 											<Trophy />
-											<span>Match Drops</span>
+											<span>{t.nav.matchDrops}</span>
 										</NavLink>
 									</SidebarMenuButton>
 								</SidebarMenuItem>
@@ -143,7 +148,7 @@ export default function AppLayout() {
 						<SidebarMenuItem>
 							<SidebarMenuButton type="button" onClick={handleThemeToggle} aria-pressed={isDarkMode} title={`Switch to ${nextThemeLabel} theme`}>
 								{isDarkMode ? <Moon /> : <Sun />}
-								<span>{isDarkMode ? "Dark theme" : "Light theme"}</span>
+								<span>{isDarkMode ? t.nav.theme.dark : t.nav.theme.light}</span>
 							</SidebarMenuButton>
 						</SidebarMenuItem>
 						<SidebarMenuItem>
@@ -162,9 +167,23 @@ export default function AppLayout() {
 					<SidebarTrigger className="-ml-1" />
 					<div className="hidden h-10 w-px bg-border/70 sm:block" />
 					<div className="flex min-w-0 flex-1 flex-col justify-center">
-						<span className="text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground/80">{getPageTitle(location.pathname)}</span>
+						<span className="text-xs font-semibold uppercase tracking-[0.28em] text-muted-foreground/80">{getPageTitle(location.pathname, t)}</span>
 					</div>
 					<div className="flex flex-wrap items-center gap-2">
+						<Button
+							type="button"
+							variant={language === "th" ? "default" : "outline"}
+							size="sm"
+							className="h-10 gap-1 px-3 sm:gap-2"
+							onClick={handleLanguageToggle}
+							aria-pressed={language === "th"}
+							aria-label="Toggle language"
+							title={language === "en" ? "Switch to Thai" : "Switch to English"}
+						>
+							<Globe className="size-4" />
+							<span className="hidden text-xs font-semibold uppercase tracking-wide sm:inline">Language</span>
+							<span className="text-[10px] font-bold tracking-wide">{language.toUpperCase()}</span>
+						</Button>
 						<Button
 							type="button"
 							variant={isRomajiEnabled ? "default" : "outline"}

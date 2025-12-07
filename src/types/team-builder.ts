@@ -7,6 +7,7 @@ export type FiltersState = {
 	element: string;
 	position: string;
 	role: string;
+	gender: string;
 };
 
 export type EquipmentCategory = "boots" | "bracelets" | "pendants" | "misc";

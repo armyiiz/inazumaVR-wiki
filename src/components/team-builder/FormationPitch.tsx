@@ -1,12 +1,15 @@
 import { useDraggable, useDroppable } from "@dnd-kit/core";
+import { useAtomValue } from "jotai";
 import { useEffect, useRef, useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FORMATIONS, type FormationDefinition } from "@/data/formations";
+import { TRANSLATIONS } from "@/lib/i18n";
 import { getElementIcon, getPositionColor } from "@/lib/icon-picker";
 import { mapToElementType, mapToTeamPosition } from "@/lib/players-data";
 import { getSlotRarityDefinition } from "@/lib/slot-rarity";
 import { getReserveGroupLabel, getSlotBadgeLabel, getSlotDisplayValue, getSlotPositionStyle, SLOT_CARD_WIDTH_CLASS } from "@/lib/team-builder-ui";
 import { cn } from "@/lib/utils";
+import { languageAtom } from "@/store/language";
 import type { DisplayMode } from "@/store/team-builder";
 import type { SlotAssignment, TeamBuilderSlot } from "@/types/team-builder";
 
@@ -43,6 +46,8 @@ export function FormationPitch({
 	dragDisabled = false,
 	isDragActive = false,
 }: FormationPitchProps) {
+	const language = useAtomValue(languageAtom);
+	const t = TRANSLATIONS[language];
 	const layoutContainerRef = useRef<HTMLDivElement | null>(null);
 	const [isStackedLayout, setIsStackedLayout] = useState(true);
 
@@ -88,10 +93,10 @@ export function FormationPitch({
 					<div className="relative w-full">
 						<div className="pointer-events-none absolute inset-x-0 -top-3 z-20 flex justify-center sm:-top-4">
 							<div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border-[3px] border-black/80 bg-[#fff59f] px-4 py-1.5 text-slate-900 shadow-[0_10px_0_rgba(0,0,0,0.35)]">
-								<p className="text-[10px] font-black uppercase tracking-[0.45em] text-slate-900">Formation</p>
+								<p className="text-[10px] font-black uppercase tracking-[0.45em] text-slate-900">{t.teamBuilder.formation}</p>
 								<Select disabled={isFormationDisabled} value={formationId} onValueChange={(value) => onFormationChange(value)}>
 									<SelectTrigger className="h-9 min-w-[200px] border-[3px] border-black/80 bg-[#fff4a6] text-xs font-semibold uppercase tracking-[0.15em] text-slate-900 shadow-[0_6px_0_rgba(0,0,0,0.35)] transition-all hover:-translate-y-0.5 hover:bg-[#ffe77a] focus-visible:ring-2 focus-visible:ring-[#ffe066] sm:min-w-[240px] dark:border-black/60 dark:bg-slate-900/80 dark:text-white dark:hover:bg-slate-900/60 dark:focus-visible:ring-slate-100/60">
-										<SelectValue placeholder="Choose formation" />
+										<SelectValue placeholder={t.teamBuilder.chooseFormation} />
 									</SelectTrigger>
 									<SelectContent>
 										{FORMATIONS.map((item) => (

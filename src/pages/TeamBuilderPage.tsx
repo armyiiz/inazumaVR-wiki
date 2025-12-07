@@ -30,6 +30,7 @@ import { FORMATIONS, type FormationDefinition, formationsMap } from "@/data/form
 import { EXTRA_SLOT_IDS, EXTRA_TEAM_SLOTS } from "@/data/team-builder-slots";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { formatNumber } from "@/lib/data-helpers";
+import { TRANSLATIONS } from "@/lib/i18n";
 import { computePassiveImpacts, PASSIVE_CONDITION_OPTIONS, type PassiveConditionOption } from "@/lib/passive-calculations";
 import { passivesById } from "@/lib/passives-data";
 import { getPlayersById, getPlayersDataset, type PlayerRecord } from "@/lib/players-data";
@@ -39,6 +40,7 @@ import { DISPLAY_MODE_OPTIONS } from "@/lib/team-builder-display";
 import { countAssignedPlayers, extendFormationSlot, getPositionSortValue, pickExtraAssignments, pickExtraSlotConfigs } from "@/lib/team-builder-ui";
 import { decodeTeamShareState, encodeTeamShareState, TEAM_SHARE_QUERY_KEY } from "@/lib/team-share";
 import { favoritePlayersAtom } from "@/store/favorites";
+import { languageAtom } from "@/store/language";
 import { playerNamePreferenceAtom } from "@/store/name-preference";
 import {
 	DEFAULT_PASSIVE_OPTIONS,
@@ -156,6 +158,8 @@ function useTeamBuilderEntry(teamId: TeamBuilderTeamId): TeamEntry {
 
 export default function TeamBuilderPage() {
 	const [activeTeamId, setActiveTeamId] = useAtom(teamBuilderActiveTeamAtom);
+	const language = useAtomValue(languageAtom);
+	const t = TRANSLATIONS[language];
 	const teamEntry1 = useTeamBuilderEntry(TEAM_BUILDER_TEAM_IDS[0]);
 	const teamEntry2 = useTeamBuilderEntry(TEAM_BUILDER_TEAM_IDS[1]);
 	const teamEntry3 = useTeamBuilderEntry(TEAM_BUILDER_TEAM_IDS[2]);
@@ -217,7 +221,7 @@ export default function TeamBuilderPage() {
 						variant="default"
 						className={"border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-500/80 dark:bg-emerald-500/20 dark:text-emerald-100"}
 					>
-						Empty
+						{t.teamBuilder.empty}
 					</Badge>
 				) : null}
 			</span>
@@ -785,7 +789,7 @@ export default function TeamBuilderPage() {
 						<div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
 							<div className="flex flex-col gap-3 md:flex-row md:items-end md:gap-6">
 								<div className="space-y-1">
-									<p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">Active team</p>
+									<p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">{t.teamBuilder.activeTeam}</p>
 									<Select value={String(activeTeamId)} onValueChange={handleActiveTeamChange} disabled={isPreviewingSharedTeam}>
 										<SelectTrigger size="sm" className="min-w-[140px]">
 											<SelectValue placeholder="Select a team" />
@@ -800,7 +804,7 @@ export default function TeamBuilderPage() {
 									</Select>
 								</div>
 								<div className="space-y-1">
-									<p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">Team actions</p>
+									<p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">{t.teamBuilder.teamActions}</p>
 									<div className="flex flex-wrap gap-2">
 										<Button
 											variant="destructive"
@@ -810,24 +814,24 @@ export default function TeamBuilderPage() {
 											disabled={filledCount === 0 || isPreviewingSharedTeam}
 										>
 											<UserX className="size-4" />
-											Clear team
+											{t.teamBuilder.clearTeam}
 										</Button>
 										<Button size="sm" className="gap-1" onClick={handleShareTeam} disabled={isPreviewingSharedTeam}>
 											<Share2 className="size-4" />
-											Share team
+											{t.teamBuilder.shareTeam}
 										</Button>
 										<Button variant="outline" size="sm" className="gap-1" onClick={handleDownloadTeamImage} disabled={isExportingImage}>
 											<ImageDown className="size-4" />
-											{isExportingImage ? "Preparing..." : "Export image"}
+											{isExportingImage ? "Preparing..." : t.teamBuilder.exportImage}
 										</Button>
 										<Button variant="outline" size="sm" className="gap-1" onClick={() => setTeamPassivesOpen(true)}>
 											<ClipboardList className="size-4" />
-											Team passives
+											{t.teamBuilder.teamPassives}
 										</Button>
 									</div>
 								</div>
 								<div className="space-y-1">
-									<p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">Slot display</p>
+									<p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">{t.teamBuilder.slotDisplay}</p>
 									<div className="flex flex-wrap gap-1.5">
 										{DISPLAY_MODE_OPTIONS.map((option) => {
 											const isActive = displayMode === option.value;
