@@ -1,5 +1,5 @@
 import { useAtom } from "jotai";
-import { Github, Globe, Languages, Moon, Shirt, Sparkles, Sun, Swords, Trophy, Users, Wind } from "lucide-react";
+import { Dices, Github, Globe, Languages, Moon, Shirt, Sparkles, Sun, Swords, Trophy, Users, Wind } from "lucide-react";
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { ChangelogNoticeboard } from "@/components/changelog/ChangelogNoticeboard";
@@ -39,6 +39,9 @@ function getPageTitle(pathname: string, t: typeof TRANSLATIONS["en"]): string {
 	if (pathname.startsWith("/team-builder")) {
 		return t.nav.teamBuilder;
 	}
+	if (pathname.startsWith("/random-team")) {
+		return t.randomizer.title;
+	}
 	if (pathname.startsWith("/match-drops")) {
 		return t.nav.matchDrops;
 	}
@@ -77,6 +80,7 @@ export default function AppLayout() {
 	const hissatsuActive = location.pathname.startsWith("/hissatsu");
 	const matchDropsActive = location.pathname.startsWith("/match-drops");
 	const teamBuilderActive = location.pathname.startsWith("/team-builder");
+	const randomTeamActive = location.pathname.startsWith("/random-team");
 	return (
 		<SidebarProvider>
 			<Sidebar collapsible="icon">
@@ -128,6 +132,14 @@ export default function AppLayout() {
 										<NavLink to="/team-builder">
 											<Swords />
 											<span>{t.nav.teamBuilder}</span>
+										</NavLink>
+									</SidebarMenuButton>
+								</SidebarMenuItem>
+								<SidebarMenuItem>
+									<SidebarMenuButton asChild isActive={randomTeamActive}>
+										<NavLink to="/random-team">
+											<Dices />
+											<span>{t.nav.randomTeam}</span>
 										</NavLink>
 									</SidebarMenuButton>
 								</SidebarMenuItem>

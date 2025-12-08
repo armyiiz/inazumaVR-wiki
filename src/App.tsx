@@ -5,6 +5,7 @@ import EquipmentsPage from "@/pages/EquipmentsPage";
 import HissatsuPage from "@/pages/HissatsuPage";
 import MatchDropsPage from "@/pages/MatchDropsPage";
 import PlayersPage from "@/pages/PlayersPage";
+import RandomTeamPage from "@/pages/RandomTeamPage";
 import TeamBuilderPage from "@/pages/TeamBuilderPage";
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
 				<Route path="equipments" element={<EquipmentsPage />} />
 				<Route path="hissatsu" element={<HissatsuPage />} />
 				<Route path="team-builder" element={<TeamBuilderPage />} />
+				<Route path="random-team" element={<RandomTeamPage />} />
 				<Route path="match-drops" element={<MatchDropsPage />} />
 			</Route>
 		</Routes>

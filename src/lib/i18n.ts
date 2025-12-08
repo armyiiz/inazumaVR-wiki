@@ -5,6 +5,7 @@ export const TRANSLATIONS = {
 			equipments: "Equipments",
 			hissatsu: "Hissatsu",
 			teamBuilder: "Team Builder",
+			randomTeam: "Random Team",
 			matchDrops: "Match Drops",
 			theme: { dark: "Dark Theme", light: "Light Theme" },
 		},
@@ -19,6 +20,13 @@ export const TRANSLATIONS = {
 			empty: "Empty",
 			formation: "Formation",
 			chooseFormation: "Choose Formation",
+		},
+		randomizer: {
+			title: "Randomizer",
+			randomize: "Randomize Team",
+			filters: "Team Filters",
+			affinity: "Build Affinity",
+			allAffinities: "All Affinities",
 		},
 		filter: {
 			searchPlaceholder: "Search by name or nickname",
@@ -39,6 +47,7 @@ export const TRANSLATIONS = {
 			equipments: "อุปกรณ์สวมใส่",
 			hissatsu: "ท่าไม้ตาย",
 			teamBuilder: "จัดทีมจำลอง",
+			randomTeam: "สุ่มทีม",
 			matchDrops: "ของรางวัลหลังแข่ง",
 			theme: { dark: "โหมดมืด", light: "โหมดสว่าง" },
 		},
@@ -53,6 +62,13 @@ export const TRANSLATIONS = {
 			empty: "ว่าง",
 			formation: "แผนการเล่น",
 			chooseFormation: "เลือกแผนการเล่น",
+		},
+		randomizer: {
+			title: "สุ่มจัดทีม",
+			randomize: "สุ่มทีมใหม่",
+			filters: "ตัวกรองการสุ่ม",
+			affinity: "สายพลัง",
+			allAffinities: "ทุกสายพลัง",
 		},
 		filter: {
 			searchPlaceholder: "ค้นหาจากชื่อ...",
