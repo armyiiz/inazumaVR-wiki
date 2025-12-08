@@ -25,7 +25,7 @@ export const TRANSLATIONS = {
 			title: "Randomizer",
 			randomize: "Randomize Team",
 			filters: "Team Filters",
-			affinity: "Build Affinity",
+			affinity: "Affinity",
 			allAffinities: "All Affinities",
 		},
 		filter: {

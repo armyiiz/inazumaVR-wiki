@@ -14,7 +14,6 @@ import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import type { LucideIcon } from "lucide-react";
 import { Activity, ChevronDown, ClipboardList, Dices, ImageDown, Shield, Sparkles, Target, UserX, Zap } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
 import { getPassiveBuildLabel } from "@/components/passives/PassiveBadge";
 import { FormationPitch, SlotCard, type SlotStatTrend } from "@/components/team-builder/FormationPitch";
 import { PlayerAssignmentModal } from "@/components/team-builder/PlayerAssignmentModal";
@@ -698,7 +697,7 @@ export default function RandomTeamPage() {
                                     <div className="flex gap-2">
                                         <Select value={filters.gender} onValueChange={(v) => setFilters(prev => ({...prev, gender: v}))}>
                                             <SelectTrigger size="sm" className="w-[120px]">
-                                                <SelectValue placeholder="Gender" />
+                                                <SelectValue placeholder={t.filter.gender} />
                                             </SelectTrigger>
                                             <SelectContent>
                                                 <SelectItem value="all">{t.filter.allGenders}</SelectItem>
@@ -709,7 +708,7 @@ export default function RandomTeamPage() {
                                         </Select>
                                         <Select value={filters.affinity} onValueChange={(v) => setFilters(prev => ({...prev, affinity: v}))}>
                                             <SelectTrigger size="sm" className="w-[140px]">
-                                                <SelectValue placeholder="Affinity" />
+                                                <SelectValue placeholder={t.randomizer.affinity} />
                                             </SelectTrigger>
                                             <SelectContent>
                                                 <SelectItem value="all">{t.randomizer.allAffinities}</SelectItem>
